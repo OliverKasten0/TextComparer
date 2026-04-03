@@ -3,27 +3,26 @@ package UI;
 import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
 import javafx.beans.binding.Bindings;
-import javafx.event.ActionEvent;
-import javafx.event.Event;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.effect.ColorAdjust;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.transform.Rotate;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.Window;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
-import UI.MainApp;
 
-import javax.swing.*;
-import javax.swing.filechooser.FileSystemView;
-import java.beans.EventHandler;
+import java.awt.*;
 import java.io.File;
-import java.util.List;
+import java.io.IOException;
 
 
 public class MainController {
@@ -39,6 +38,8 @@ public class MainController {
     private Label filenameCom;
     @FXML
     private Button compare;
+    @FXML
+    private AnchorPane body;
 
     FileChooser dia = new FileChooser();
     File fMain;
@@ -82,7 +83,17 @@ public class MainController {
         if(fMain != null && fCom != null) compare.setDisable(false);
     }
 
-    public void compareLoader(File fMain, File fCom) {
+    public void compareLoader() throws IOException{
+        Parent root = FXMLLoader.load(getClass().getResource("compareView.fxml"));
+        //config
+        Stage compHubStage = new Stage(StageStyle.DECORATED);
+        compHubStage.initModality(Modality.APPLICATION_MODAL);
+        compHubStage.setScene(new Scene(root, 1280, 760));
+        ColorAdjust a = new ColorAdjust();
+        a.setSaturation(-1);
+        //body.setEffect(a);
+        compHubStage.isShowing();
+        //body.effectProperty().bind(Bindings.equal(compHubStage.showingProperty()));
 
     }
 }

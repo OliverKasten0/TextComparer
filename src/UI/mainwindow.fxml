@@ -37,57 +37,27 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="512.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.MainController">
+<VBox prefHeight="512.0" prefWidth="800.0" styleClass="body" stylesheets="@resources/startWindowStyler.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.MainController">
   <children>
-    <MenuBar prefHeight="27.0" prefWidth="798.0" VBox.vgrow="NEVER">
+    <MenuBar prefHeight="27.0" prefWidth="798.0" style="-fx-use-system-menu-bar: true;" VBox.vgrow="NEVER">
       <menus>
-        <Menu mnemonicParsing="false" text="File">
+        <Menu mnemonicParsing="false" text="Hilfe">
           <items>
-            <MenuItem mnemonicParsing="false" text="New" />
-            <MenuItem mnemonicParsing="false" text="Open…" />
-            <Menu mnemonicParsing="false" text="Open Recent" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Close" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
-            <MenuItem mnemonicParsing="false" text="Revert" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Preferences…" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Quit" />
-          </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Edit">
-          <items>
-            <MenuItem mnemonicParsing="false" text="Undo" />
-            <MenuItem mnemonicParsing="false" text="Redo" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Cut" />
-            <MenuItem mnemonicParsing="false" text="Copy" />
-            <MenuItem mnemonicParsing="false" text="Paste" />
-            <MenuItem mnemonicParsing="false" text="Delete" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Select All" />
-            <MenuItem mnemonicParsing="false" text="Unselect All" />
-          </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Help">
-          <items>
-            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+            <MenuItem mnemonicParsing="false" text="Anleitung" />
+                  <MenuItem mnemonicParsing="false" text="Credits" />
           </items>
         </Menu>
       </menus>
     </MenuBar>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+    <AnchorPane fx:id="body" maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
          <children>
-            <Button fx:id="spinButton" layoutX="366.0" layoutY="438.0" mnemonicParsing="false" onAction="#makeThemSpin" text="SPINNN" />
+            <Button fx:id="spinButton" layoutX="369.0" layoutY="438.0" mnemonicParsing="false" onAction="#makeThemSpin" text="SPINNN" />
             <VBox fx:id="micky" layoutX="14.0" layoutY="402.0" prefHeight="65.0" prefWidth="53.0">
                <children>
                   <ImageView fx:id="mickyView" fitHeight="116.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
@@ -108,7 +78,7 @@
             </VBox>
             <VBox alignment="TOP_CENTER" layoutX="75.0" layoutY="40.0" prefHeight="339.0" prefWidth="210.0">
                <children>
-                  <Button fx:id="choosefile" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileMain" prefHeight="297.0" prefWidth="210.0" stylesheets="@resources/button.css" text="Wähle ein Haupttextdokument aus..." textAlignment="CENTER" wrapText="true">
+                  <Button fx:id="choosefile" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileMain" prefHeight="297.0" prefWidth="210.0" style="-fx-background-color: white;" styleClass="file-button" text="Wähle ein Haupttextdokument aus..." textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font name="Arial-Lgt" size="18.0" />
                      </font>
@@ -118,7 +88,7 @@
             </VBox>
             <VBox alignment="TOP_CENTER" layoutX="515.0" layoutY="40.0" prefHeight="339.0" prefWidth="210.0">
                <children>
-                  <Button fx:id="choosefile2" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileCompare" prefHeight="297.0" prefWidth="210.0" stylesheets="@resources/button.css" text="Wähle das zu vergleichende Textdokument aus..." textAlignment="CENTER" wrapText="true">
+                  <Button fx:id="choosefile2" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileCompare" prefHeight="297.0" prefWidth="210.0" style="-fx-background-color: white;" styleClass="file-button" text="Wähle das zu vergleichende Textdokument aus..." textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font name="Arial-Lgt" size="18.0" />
                      </font>
@@ -126,7 +96,11 @@
                   <Label fx:id="filenameCom" maxWidth="210.0" minHeight="42.0" minWidth="210.0" prefHeight="42.0" prefWidth="210.0" textOverrun="CENTER_WORD_ELLIPSIS" wrapText="true" />
                </children>
             </VBox>
-            <Button fx:id="compare" disable="true" layoutX="350.0" layoutY="342.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="100.0" stylesheets="@resources/button.css" text="Vergleichen" />
+            <Button fx:id="compare" disable="true" layoutX="350.0" layoutY="342.0" mnemonicParsing="false" onAction="#compareLoader" prefHeight="60.0" prefWidth="100.0" styleClass="compare-button" text="Vergleichen">
+               <font>
+                  <Font name="Arial-Lgt" size="15.0" />
+               </font>
+            </Button>
          </children>
     </AnchorPane>
   </children>
