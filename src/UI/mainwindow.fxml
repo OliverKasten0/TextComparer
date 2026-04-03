@@ -42,10 +42,11 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox prefHeight="512.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.MainController">
   <children>
-    <MenuBar VBox.vgrow="NEVER">
+    <MenuBar prefHeight="27.0" prefWidth="798.0" VBox.vgrow="NEVER">
       <menus>
         <Menu mnemonicParsing="false" text="File">
           <items>
@@ -86,27 +87,46 @@
     </MenuBar>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
          <children>
-            <Button fx:id="spinButton" layoutX="377.0" layoutY="370.0" mnemonicParsing="false" onAction="#makeThemSpin" text="SPINNN" />
-            <VBox fx:id="micky" layoutX="151.0" layoutY="57.0" prefHeight="202.0" prefWidth="151.0">
+            <Button fx:id="spinButton" layoutX="366.0" layoutY="438.0" mnemonicParsing="false" onAction="#makeThemSpin" text="SPINNN" />
+            <VBox fx:id="micky" layoutX="14.0" layoutY="402.0" prefHeight="65.0" prefWidth="53.0">
                <children>
-                  <ImageView fx:id="mickyView" fitHeight="202.0" fitWidth="179.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="mickyView" fitHeight="116.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@resources/micky.jpg" />
                      </image>
                   </ImageView>
                </children>
             </VBox>
-            <VBox fx:id="timmy" layoutX="520.0" layoutY="57.0" prefHeight="202.0" prefWidth="152.0">
+            <VBox fx:id="timmy" layoutX="735.0" layoutY="404.0" prefHeight="64.0" prefWidth="47.0">
                <children>
-                  <ImageView fitHeight="202.0" fitWidth="213.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="67.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@resources/timmy.jpg" />
                      </image>
                   </ImageView>
                </children>
             </VBox>
-            <Button fx:id="choosefile" layoutX="367.0" layoutY="291.0" mnemonicParsing="false" onAction="#chooseFileMain" text="Choose File" />
-            <Label fx:id="filename" layoutX="339.0" layoutY="173.0" prefHeight="18.0" prefWidth="144.0" />
+            <VBox alignment="TOP_CENTER" layoutX="75.0" layoutY="40.0" prefHeight="339.0" prefWidth="210.0">
+               <children>
+                  <Button fx:id="choosefile" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileMain" prefHeight="297.0" prefWidth="210.0" stylesheets="@resources/button.css" text="Wähle ein Haupttextdokument aus..." textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial-Lgt" size="18.0" />
+                     </font>
+                  </Button>
+                  <Label fx:id="filenameMain" maxWidth="210.0" minHeight="42.0" minWidth="210.0" prefHeight="42.0" prefWidth="210.0" textOverrun="CENTER_WORD_ELLIPSIS" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox alignment="TOP_CENTER" layoutX="515.0" layoutY="40.0" prefHeight="339.0" prefWidth="210.0">
+               <children>
+                  <Button fx:id="choosefile2" lineSpacing="2.0" minHeight="297.0" minWidth="210.0" mnemonicParsing="false" onAction="#chooseFileCompare" prefHeight="297.0" prefWidth="210.0" stylesheets="@resources/button.css" text="Wähle das zu vergleichende Textdokument aus..." textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial-Lgt" size="18.0" />
+                     </font>
+                  </Button>
+                  <Label fx:id="filenameCom" maxWidth="210.0" minHeight="42.0" minWidth="210.0" prefHeight="42.0" prefWidth="210.0" textOverrun="CENTER_WORD_ELLIPSIS" wrapText="true" />
+               </children>
+            </VBox>
+            <Button fx:id="compare" disable="true" layoutX="350.0" layoutY="342.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="100.0" stylesheets="@resources/button.css" text="Vergleichen" />
          </children>
     </AnchorPane>
   </children>

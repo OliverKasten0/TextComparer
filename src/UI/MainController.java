@@ -34,17 +34,18 @@ public class MainController {
     @FXML
     private VBox micky;
     @FXML
-    private Button choosefile;
+    private Label filenameMain;
     @FXML
-    private Label filename;
+    private Label filenameCom;
     @FXML
-    private ImageView mickyView;
+    private Button compare;
 
     FileChooser dia = new FileChooser();
+    File fMain;
+    File fCom;
 
     public void initialize() {
         dia.getExtensionFilters().add(new FileChooser.ExtensionFilter("Nur (*.pdf)-Dateien werden unterstützt.", "*.pdf"));
-
     }
 
     public void makeThemSpin(){
@@ -63,20 +64,25 @@ public class MainController {
     }
     public void chooseFileMain() {
         dia.setTitle("Wähle die Haupt-PDF aus:");
-        File f = dia.showOpenDialog(choosefile.getScene().getWindow());
-        if(f == null) return;
+        fMain = dia.showOpenDialog(filenameMain.getScene().getWindow());
+        if(fMain == null) return;
         //file was chosen, continue
-        filename.setText(f.getName());
-        FileSystemView view = FileSystemView.getFileSystemView();
-        //pushes a sys trap, need to find different way for this
-        Icon icon = view.getSystemIcon(f);
-
+        filenameMain.setText(fMain.getName());
+        updateButton();
     }
     public void chooseFileCompare() {
         dia.setTitle("Wähle die zu vergleichende PDF aus:");
-        File f = dia.showOpenDialog(choosefile.getScene().getWindow());
-        if(f == null) return;
+        fCom = dia.showOpenDialog(filenameCom.getScene().getWindow());
+        if(fCom == null) return;
         //file was chosen, continue
-        filename.setText(f.getName());
+        filenameCom.setText(fCom.getName());
+        updateButton();
+    }
+    public void updateButton() {
+        if(fMain != null && fCom != null) compare.setDisable(false);
+    }
+
+    public void compareLoader(File fMain, File fCom) {
+
     }
 }
